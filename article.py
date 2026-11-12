@@ -1,3 +1,6 @@
+"""Module containing the dataclass Article."""
+
+
 from dataclasses import dataclass
 
 

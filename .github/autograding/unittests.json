@@ -1,7 +1,7 @@
 [
   {
-    "name": "test_class",
-    "function": "test_class",
+    "name": "test_article_class_exists",
+    "function": "test_article_class_exists",
     "timeout": 10,
     "points": 1
   },
@@ -18,8 +18,8 @@
     "points": 1
   },
   {
-    "name": "test_output",
-    "function": "test_output",
+    "name": "test_shop_output",
+    "function": "test_shop_output",
     "timeout": 10,
     "points": 1
   },

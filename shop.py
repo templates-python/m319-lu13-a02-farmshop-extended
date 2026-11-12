@@ -1,7 +1,15 @@
+"""Main program of the farmshop."""
+
+
 from article import Article
 
 
 def main():
+    """
+    Reads articles and their stock from the console until Exit is entered.
+
+    :return: list of all articles
+    """
     article_list = []
     article_name = input('Artikelname > ')
     while article_name != 'Exit':
