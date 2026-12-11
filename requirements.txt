@@ -1,3 +1,14 @@
-pylint==3.2.7
-pytest==8.3.2
-
+astroid==4.4.1
+colorama==0.4.6
+dill==0.4.1
+iniconfig==2.3.1
+isort==9.0.2
+mccabe==0.7.0
+mypy_extensions==1.2.0
+packaging==26.4
+platformdirs==4.14.10
+pluggy==1.7.0
+Pygments==2.21.0
+pylint==4.2.0
+pytest==9.2.0
+tomlkit==0.15.3
