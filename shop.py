@@ -1,13 +1,12 @@
-"""Main program of the farmshop."""
-
+"""Main program of the farmshop: manages the articles and their stock."""
 
 from article import Article
 
 
 def main():
     """
-    Reads articles and their stock from the console until Exit is entered.
-
+    Reads article names, prices and quantities from the console until 'Exit' is entered.
+    For an existing article the current stock is printed before the quantity is read.
     :return: list of all articles
     """
     article_list = []
@@ -19,18 +18,18 @@ def main():
             article_list.append(article)
             article.price = input_float('Preis       > ')
         else:
-            print('Bestand     : ' + str(article.stock))
+            print(f'Bestand     : {article.stock}')
         amount = input_int('Menge       > ')
-        article.stock = (article.stock + amount)
+        article.stock += amount
         article_name = input('Artikelname > ')
     return article_list
 
 
 def input_int(prompt):
     """
-    reads an integer input from the user
-    :param text: the prompt to be shown
-    :return: the integer number
+    Reads a whole number from the console until the input is valid.
+    :param prompt: the prompt to be shown
+    :return: the whole number
     """
     number = None
     while number is None:
@@ -38,13 +37,12 @@ def input_int(prompt):
             number = int(input(prompt))
         except ValueError:
             print('Please, enter a whole number!')
-            continue
     return number
 
 
 def input_float(prompt):
     """
-    reads a decimal number input from the user
+    Reads a decimal number from the console until the input is valid.
     :param prompt: the prompt to be shown
     :return: the decimal number
     """
@@ -54,18 +52,17 @@ def input_float(prompt):
             number = float(input(prompt))
         except ValueError:
             print('Please, enter a real number!')
-            continue
     return number
 
 
-def find_article(articlelist, name):
+def find_article(article_list, name):
     """
-    finds an article in the article list
-    :param articlelist: the article list
-    :param name: the article name to be found
-    :return: article or None=not found
+    Searches an article by its name.
+    :param article_list: the list of articles
+    :param name: the name of the article to be found
+    :return: the article or None if not found
     """
-    for article in articlelist:
+    for article in article_list:
         if article.name == name:
             return article
     return None

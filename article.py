@@ -1,5 +1,4 @@
-"""Module containing the dataclass Article."""
-
+"""Provides the dataclass Article."""
 
 from dataclasses import dataclass
 
@@ -7,12 +6,17 @@ from dataclasses import dataclass
 @dataclass
 class Article:
     """
-    an article in the farmshop
+    An article in the farmshop.
+
+    Attributes
+    ----------
+    name : str
+        the name of the article
+    price : float
+        the price per unit
+    stock : int
+        the number of units in stock
     """
     name: str
     price: float
     stock: int
-
-
-if __name__ == '__main__':
-    pass

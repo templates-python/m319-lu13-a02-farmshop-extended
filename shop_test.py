@@ -1,5 +1,4 @@
-"""Unit tests for the module shop."""
-
+"""Unit tests for the extended farmshop."""
 
 import shop
 from article import Article
@@ -7,32 +6,35 @@ from article import Article
 
 def test_article_class_exists():
     """
-    Tests article class exists.
+    The class Article is a dataclass with name, price and stock.
     """
     article = Article('Kuhfladen', 99.45, 7)
-    content = article.__repr__()
+    content = repr(article)
     assert content == 'Article(name=\'Kuhfladen\', price=99.45, stock=7)'
+
 
 def test_class_article_value():
     """
-    Tests class article value.
+    The property article_value returns price times stock.
     """
     article = Article('Kuhfladen', 99.45, 7)
     content = article.article_value
     assert content == 696.15
 
-def test_list(monkeypatch, capsys):
+
+def test_list(monkeypatch):
     """
-    Tests list.
+    The function main returns the list of articles with the updated stock.
     """
-    inputs = iter(['Ei', 0.75, 30, 'Käse', '45.95', '7', 'Ei', '-4', 'Käse', -1, 'Exit'])
+    inputs = iter(['Ei', '0.75', '30', 'Käse', '45.95', '7', 'Ei', '-4', 'Käse', '-1', 'Exit'])
     monkeypatch.setattr('builtins.input', lambda _: next(inputs))
-    list = shop.main().__repr__()
-    assert list == '[Article(name=\'Ei\', price=0.75, stock=26), Article(name=\'Käse\', price=45.95, stock=6)]'
+    article_list = repr(shop.main())
+    assert article_list == '[Article(name=\'Ei\', price=0.75, stock=26), Article(name=\'Käse\', price=45.95, stock=6)]'
+
 
 def test_shop_output(monkeypatch, capsys):
     """
-    Tests shop output.
+    The stock of an existing article is printed.
     """
     inputs = iter(['Ei', '0.75', '30', 'Käse', '45.95', '7', 'Ei', '-4', 'Käse', '-1', 'Exit'])
     monkeypatch.setattr('builtins.input', lambda _: next(inputs))
@@ -40,9 +42,10 @@ def test_shop_output(monkeypatch, capsys):
     captured = capsys.readouterr()
     assert captured.out == 'Bestand     : 30\nBestand     : 7\n'
 
+
 def test_output_inventory(monkeypatch, capsys):
     """
-    Tests output inventory.
+    The input 'Inventory' prints the value of each article and the total value.
     """
     inputs = iter(['Ei', '0.75', '30', 'Käse', '45.95', '7', 'Ei', '-4', 'Käse', '-1', 'Inventory', 'Exit'])
     monkeypatch.setattr('builtins.input', lambda _: next(inputs))
@@ -52,5 +55,4 @@ def test_output_inventory(monkeypatch, capsys):
                             'Bestand     : 7\n'
                             'Ei : 19.5\n'
                             'Käse : 275.70000000000005\n'
-                            'Gesamt : 295.20000000000005\n'
-                            )
+                            'Gesamt : 295.20000000000005\n')
